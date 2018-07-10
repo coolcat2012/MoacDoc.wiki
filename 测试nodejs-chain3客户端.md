@@ -14,3 +14,9 @@ npm ERR! fatal: unable to access 'https://github.com/frozeman/bignumber.js-noloo
 npm ERR! 
 npm ERR! exited with error code: 128
 ```
+
+好像是这个git连接已经不在了，运行了这个命令，再重试上面的命令就解决了
+```
+npm install -g ethereumjs-testrpc@beta
+```
+
