@@ -2,6 +2,8 @@
 
 但是出现错误：
 
+`123`
+
 > 颠三倒四
 `收拾收拾`
 `Yuechaos-MacBook-Pro:vnode yuechaoma$ npm -v
