@@ -2,7 +2,10 @@
 
 但是出现错误：
 
-`https://github.com/frozeman/bignumber.js-nolookahead.git`
+```
+https://github.com/frozeman/bignumber.js-nolookahead.git
+https://github.com/frozeman/bignumber.js-nolookahead.git
+```
 
 > 颠三倒四
 `收拾收拾`
