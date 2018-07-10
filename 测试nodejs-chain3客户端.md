@@ -1,11 +1,13 @@
 #### 安装nodejs
 
-但是出现错误：
+https://nodejs.org/en/
 
 ```
 $ npm -v
 6.1.0
+```
 
+但是出现错误：
 $ npm install chain3 -g
 npm ERR! Error while executing:
 npm ERR! /usr/bin/git ls-remote -h -t https://github.com/frozeman/bignumber.js-nolookahead.git
