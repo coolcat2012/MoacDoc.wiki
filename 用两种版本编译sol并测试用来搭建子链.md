@@ -85,6 +85,7 @@ registerclose()
 
 ### 测试 0.4.24版本的js
 
+```
 停止scs1，scs2
 清除scs1 scs2的数据
 重启vnode scs1 scs2
@@ -96,7 +97,7 @@ loadScript("v424.js")
 等待minging
 loadScript("s424.js")
 等待minging
-
+```
 
 ### 如何得到scsid
 Yuechaos-MacBook-Pro:vnode yuechaoma$ scst="0x$(ls /Users/yuechaoma/Downloads/102/scs1/scsserver/scskeystore/UTC* | rev | cut -d- -f1 | rev)"
