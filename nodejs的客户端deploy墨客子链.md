@@ -1,3 +1,24 @@
+前提条件：已经在本地建了一个私有链
+已经启动了vnode，已经启动两个scs
+在vnode上已经有了主账户，并已经启动挖矿，并且主账户已经有很多moac
+
+安装nodejs的库：
+```
+npm install chain3 -g
+npm install solc -g
+```
+
+启动vnode的时候打开rpcapi,否则有些api不能调用：
+```
+./moac --datadir ./data --networkid 102 --port 30303 --rpc --rpcport 8545 --verbosity 4 --nodiscover --rpcapi="db,mc,net,chain3,personal,debug"
+```
+
+运行nodejs
+```
+# node deploy.js
+```
+
+这是deploy.js的代码
 ```
 const Chain3 = require('chain3');
 const fs = require('fs');
