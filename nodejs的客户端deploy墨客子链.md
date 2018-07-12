@@ -76,6 +76,7 @@ var subchainprotocolbase = subchainprotocolbaseContract.new(
 
 console.log("subchainprotocolbaseContract is being deployed transaction: " + subchainprotocolbase.transactionHash);
 waitBlock(subchainprotocolbase.transactionHash);
+subchainprotocolbase = subchainprotocolbaseContract.at(chain3.mc.getTransactionReceipt(subchainprotocolbase.transactionHash).contractAddress);
 
 //==========================================================================
 //==========================================================================
@@ -99,6 +100,7 @@ var vnodeprotocolbase = vnodeprotocolbaseContract.new(
 
 console.log("vnodeprotocolbaseContract is being deployed transaction: " + vnodeprotocolbase.transactionHash);
 waitBlock(vnodeprotocolbase.transactionHash);
+vnodeprotocolbase = vnodeprotocolbaseContract.at(chain3.mc.getTransactionReceipt(vnodeprotocolbase.transactionHash).contractAddress);
 
 //==========================================================================
 //==========================================================================
@@ -108,7 +110,8 @@ abipath = basepath + "/SubChainBase_sol_SubChainBase.abi";
 binpath = basepath + "/SubChainBase_sol_SubChainBase.bin";
 abi = fs.readFileSync(abipath, "utf8");
 bin = fs.readFileSync(binpath, "utf8");
-
+console.log("subchainprotocolbase.address:"+subchainprotocolbase.address);
+console.log("vnodeprotocolbase.address:"+vnodeprotocolbase.address);
 var proto = subchainprotocolbase.address ;
 var vnodeProtocolBaseAddr = vnodeprotocolbase.address ;
 var min = 1 ;
@@ -132,6 +135,7 @@ var subchainbase = subchainbaseContract.new(
 
 console.log("subchainbaseContract is being deployed transaction: " + subchainbase.transactionHash);
 waitBlock(subchainbase.transactionHash);
+subchainbase = subchainbaseContract.at(chain3.mc.getTransactionReceipt(subchainbase.transactionHash).contractAddress);
 
 //==========================================================================
 //==========================================================================
@@ -151,12 +155,12 @@ waitBalance(subchainbase.address, 10);
 //==========================================================================
 console.log("Registering SCS to the pool");
 
-registertopool(subchainbase.address, scs1);
-registertopool(subchainbase.address, scs2);
+registertopool(subchainprotocolbase.address, scs1);
+registertopool(subchainprotocolbase.address, scs2);
 
 while (true) {
     let count = subchainprotocolbase.scsCount();
-    if (count >= target) {
+    if (count >= 2) {
       console.log("registertopool has enough scs " + count);
       break;
     }
@@ -171,36 +175,49 @@ let startnum = chain3.mc.blockNumber;
 while (true) {
     let number = chain3.mc.blockNumber;
     if (number > startnum + 5) {
-      console.log("registertopool has enough scs " + number);
+      console.log("reached target block number " + number);
+      break;
+    }
+    console.log("Waiting block number, current block number=" + number);
+    sleep(5000);
+}
+
+registeropen();
+while (true) {
+    let count = subchainbase.nodeCount();
+    if (count >= 2) {
+      console.log("registertopool has enough scs " + count);
       break;
     }
     console.log("Waiting registertopool, current scs count=" + count);
     sleep(5000);
 }
 
+registerclose();
+
 console.log("all Done!!!");
 sleep(100000);
 
 function registertopool(contractadd, scsaddress) {
-    var registerdata = "0x4420e486000000000000000000000000"+address.substring(2);
+    var registerdata = "0x4420e486000000000000000000000000"+scsaddress.substring(2);
     sendtx(chain3.mc.coinbase, contractadd, 12, registerdata);
 }
 
-function registeropen(contractadd) {
-    sendtx(chain3.mc.coinbase, contractadd, 0, "0x5defc56c");
+function registeropen() {
+    sendtx(chain3.mc.coinbase, subchainbase.address, 0, "0x5defc56c");
 }
 
-function addfundtosubchain(contractadd) {
-    sendtx(chain3.mc.coinbase, contractadd, 10, "0xa2f09dfa");
+function addfundtosubchain() {
+    sendtx(chain3.mc.coinbase, subchainbase.address, 10, "0xa2f09dfa");
 }
 
-function registerclose(contractadd) {
-    sendtx(chain3.mc.coinbase, contractadd, 0, "0x69f3576f");
+function registerclose() {
+    sendtx(chain3.mc.coinbase, subchainbase.address, 0, "0x69f3576f");
 }
 
-function subchainRegisterAsMonitor(contractadd, scsAddr)
+function subchainRegisterAsMonitor(scsAddr)
 {
-	sendtx(chain3.mc.coinbase, contractadd, '0', '0x4e592e2f000000000000000000000000' + scsAddr );
+	sendtx(chain3.mc.coinbase, subchainbase.address, '0', '0x4e592e2f000000000000000000000000' + scsAddr );
 }
 
 function waitBlock(transactionHash) {
@@ -218,7 +235,7 @@ function waitBlock(transactionHash) {
 function waitBalance(addr, target) {
     while (true) {
         let balance = chain3.mc.getBalance(addr)/1000000000000000000;
-        if (balance > target) {
+        if (balance >= target) {
           console.log("account has enough balance " + balance);
           break;
         }
@@ -251,3 +268,124 @@ function sleep(milliseconds) {
     }
 }
 ```
+
+###  TRACE:
+```
+Yuechaos-MacBook-Pro:vnode yuechaoma$ node deploy.js 
+connected to moac vnode at http://localhost:8545
+coinbase:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d
+balance:21272.016759332 MC
+[ '0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d' ]
+0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d is unlocaked
+Deploying the subchainprotocolbaseContract
+subchainprotocolbaseContract is being deployed transaction: 0xb29e6eddab42dc278c119d89b36c5315dd4178916068f68232c72e6e7ce8d424
+Waiting a mined block to include your contract... currently in block 11166
+Waiting a mined block to include your contract... currently in block 11167
+Waiting a mined block to include your contract... currently in block 11167
+Waiting a mined block to include your contract... currently in block 11167
+Waiting a mined block to include your contract... currently in block 11167
+contract has been deployed at 0x73691cab4c8c4f9b3f108d13aa545e994bcc46e5
+Deploying the vnodeprotocolbaseContract
+vnodeprotocolbaseContract is being deployed transaction: 0x287f3696207d318f3f180564bfd03ea49998cb3c871faca00bab63b3b9bac96e
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11169
+Waiting a mined block to include your contract... currently in block 11170
+Waiting a mined block to include your contract... currently in block 11170
+contract has been deployed at 0x163cf91510ab41491cb56ce03707df767fea6b16
+Deploying the subchainbaseContract
+subchainprotocolbase.address:0x73691cab4c8c4f9b3f108d13aa545e994bcc46e5
+vnodeprotocolbase.address:0x163cf91510ab41491cb56ce03707df767fea6b16
+subchainbaseContract is being deployed transaction: 0xe9bfffc8bc3a4e3aa35a039e09f06040fabe31b4e3b91a291ed882004d5dd5eb
+Waiting a mined block to include your contract... currently in block 11171
+Waiting a mined block to include your contract... currently in block 11171
+Waiting a mined block to include your contract... currently in block 11172
+Waiting a mined block to include your contract... currently in block 11172
+Waiting a mined block to include your contract... currently in block 11172
+Waiting a mined block to include your contract... currently in block 11172
+contract has been deployed at 0x32aee3a99d8e1042373b8f929a0d3d4ad042a5d6
+send mc to scs and scs2
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0xcfFf88aF063D8783fCa45e19935EA1D3a3fEceF5 amount:20 with data:undefined
+account has enough balance 559.9960885459998
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x4D591aE30e96F4A0487027cDfF98187280620111 amount:20 with data:undefined
+account has enough balance 259.99556362999976
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x32aee3a99d8e1042373b8f929a0d3d4ad042a5d6 amount:10 with data:0xa2f09dfa
+Waiting the account has enough balance 0
+Waiting the account has enough balance 0
+account has enough balance 10
+Registering SCS to the pool
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x73691cab4c8c4f9b3f108d13aa545e994bcc46e5 amount:12 with data:0x4420e486000000000000000000000000cfFf88aF063D8783fCa45e19935EA1D3a3fEceF5
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x73691cab4c8c4f9b3f108d13aa545e994bcc46e5 amount:12 with data:0x4420e4860000000000000000000000004D591aE30e96F4A0487027cDfF98187280620111
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+registertopool has enough scs 2
+[ '0x4d591ae30e96f4a0487027cdff98187280620111',
+  BigNumber { s: 1, e: 19, c: [ 120000 ] },
+  BigNumber { s: 1, e: 0, c: [ 1 ] },
+  BigNumber { s: 1, e: 4, c: [ 11182 ] },
+  BigNumber {
+    s: 1,
+    e: 77,
+    c:
+     [ 11579208,
+       92373161954235,
+       70985008687907,
+       85326998466564,
+       5640394575840,
+       7913129639935 ] } ]
+Waiting block number, current block number=11178
+Waiting block number, current block number=11178
+Waiting block number, current block number=11178
+Waiting block number, current block number=11178
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11180
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11181
+Waiting block number, current block number=11182
+Waiting block number, current block number=11182
+Waiting block number, current block number=11182
+Waiting block number, current block number=11183
+Waiting block number, current block number=11183
+Waiting block number, current block number=11183
+Waiting block number, current block number=11183
+Waiting block number, current block number=11183
+Waiting block number, current block number=11183
+reached target block number 11184
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x32aee3a99d8e1042373b8f929a0d3d4ad042a5d6 amount:0 with data:0x5defc56c
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+Waiting registertopool, current scs count=0
+registertopool has enough scs 2
+sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x32aee3a99d8e1042373b8f929a0d3d4ad042a5d6 amount:0 with data:0x69f3576f
+all Done!!!
+```
+每个scs都在这个子链出块中
