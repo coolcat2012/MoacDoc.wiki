@@ -89,3 +89,5 @@ mc.sendTransaction(
 mc.getStorageAt("0xf0319eb71501cc61263b9684d79b110f4670f5aa", 0x0)
 "0x000000000000000000000000000000000000000000000000000000000000000a"
 ```
+
+refer to https://medium.com/aigang-network/how-to-read-ethereum-contract-storage-44252c8af925
