@@ -389,3 +389,43 @@ sending from:0xd5fe269d1e6489c83920aeb492e35ef1fdd4b33d to:0x32aee3a99d8e1042373
 all Done!!!
 ```
 每个scs都在这个子链出块中
+
+### 本脚本执行的命令包括：
+```
+loadScript("unlock.js")
+loadScript("test.js")
+loadScript("p421.js") 
+等待mining
+loadScript("v421.js")
+等待minging
+loadScript("s421.js")
+等待minging
+
+scs1="0xcfFf88aF063D8783fCa45e19935EA1D3a3fEceF5"
+scs2="0x4D591aE30e96F4A0487027cDfF98187280620111"
+
+sendtx(mc.accounts[0], scs1, 20)
+sendtx(mc.accounts[0], scs2, 20)
+等待转账成功
+mc.getBalance(scs1)/1000000000000000000
+mc.getBalance(scs2)/1000000000000000000
+
+addfundtosubchain()
+等待转账成功
+
+registertopool(scs1)
+registertopool(scs2)
+subchainprotocolbase.scsCount()
+等待count为2
+
+subchainprotocolbase.scsList(scs1)
+subchainprotocolbase.scsList(scs2)
+mc.blockNumber
+等待达到scs2的期待号
+
+registeropen()
+subchainbase.nodeCount()
+等待count为2
+registerclose()
+等待两个scs出块
+```
