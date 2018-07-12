@@ -68,3 +68,18 @@ Remix目前支持Injected Web3，比如MetaMask，这样MetaMask管理钱包账�
 ```
 personal.unlockAccount(mc.accounts[0], "")
 ```
+
+调用函数可以在console里面，比如运行inc函数，在compile detail的function hash找到inc对应的hash是"0x371303c0"：
+```
+mc.sendTransaction(
+{
+    from: mc.accounts[0],
+    value:chain3.toSha(0,'mc'),
+    to: "0xf0319eb71501cc61263b9684d79b110f4670f5aa",
+    gas: "2000000",
+    gasPrice: chain3.mc.gasPrice,
+    data: "0x371303c0"
+});
+```
+
+然后在remix点击value按钮，查看是否增加
