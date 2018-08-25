@@ -2,8 +2,8 @@
 * 已经在本地建了一个私有链
 * 已经启动了vnode，已经启动两个scs
 * 在vnode上已经有了主账户，并已经启动挖矿，并且主账户已经有很多moac
-* 另外，要把下面脚本里面的scs1和scs2的id改为你自己的id
-* 还要把这一行改成你自己的：var basepath = "/Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
+* 另外，要把下面deploy.js里面的scs1和scs2的id改为你自己的id
+* 还要把deploy.js里面这一行改成你自己的：var basepath = "/Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
 * 另外，如果你的。。。solidity/abibin424这个目录里面还没有编译好的sol，运行一下两行先编译一下
 ```
 cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity
@@ -147,7 +147,7 @@ subchainbase = subchainbaseContract.at(chain3.mc.getTransactionReceipt(subchainb
 
 //==========================================================================
 //==========================================================================
-console.log("send mc to scs and scs2");
+console.log("send mc to scs1 and scs2");
 scs1="0xcfFf88aF063D8783fCa45e19935EA1D3a3fEceF5";
 sendtx(chain3.mc.accounts[0], scs1, 20);
 waitBalance(scs1, 20);
