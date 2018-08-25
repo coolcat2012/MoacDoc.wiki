@@ -63,7 +63,7 @@ if(!chain3.isConnected()){
 //==========================================================================
 console.log("Deploying the subchainprotocolbaseContract");
 
-var basepath = "/Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
+var basepath = "~/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
 var abipath = basepath + "/SubChainProtocolBase_sol_SubChainProtocolBase.abi";
 var binpath = basepath + "/SubChainProtocolBase_sol_SubChainProtocolBase.bin";
 var abi = fs.readFileSync(abipath, "utf8");
