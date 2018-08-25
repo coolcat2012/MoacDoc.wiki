@@ -1,6 +1,5 @@
 前提条件：
-* 已经在本地建了一个私有链
-* 已经启动了vnode，已经启动两个scs
+* 已经在本地建了一个私有链，已经启动了vnode，已经启动两个scs
 * 在vnode上已经有了主账户，并已经启动miner.start()，并且主账户已经有至少200个moac
 * 假设你的主账号的密码是123456，否则需要改deploy.js里这一行：chain3.personal.unlockAccount(address, '123456')
 * 另外，要把下面deploy.js里面的scs1和scs2的id改为你自己的id
