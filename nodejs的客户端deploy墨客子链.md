@@ -3,11 +3,11 @@
 * 在vnode上已经有了主账户，并已经启动miner.start()，并且主账户已经有至少200个moac
 * 假设你的主账号的密码是123456，否则需要改deploy.js里这一行：chain3.personal.unlockAccount(address, '123456')
 * 另外，要把下面deploy.js里面的scs1和scs2的id改为你自己的id
-* 还要把deploy.js里面这一行改成你自己的：var basepath = "~/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
+* 还要把deploy.js里面这一行改成你自己的：var basepath = "/Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
 * 另外，如果你的。。。solidity/abibin424这个目录里面还没有编译好的sol，运行一下两行先编译一下
 ```
 npm install solc -g
-cd ~/go/src/github.com/innowells/moac-vnode/solidity
+cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity
 solcjs -o abibin424 --optimize --abi --bin SubChainBase.sol SubChainProtocolBase.sol VnodeProtocolBase.sol
 ```
 
@@ -63,7 +63,7 @@ if(!chain3.isConnected()){
 //==========================================================================
 console.log("Deploying the subchainprotocolbaseContract");
 
-var basepath = "~/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
+var basepath = "/Users/yuechaoma/go/src/github.com/innowells/moac-vnode/solidity/abibin424";
 var abipath = basepath + "/SubChainProtocolBase_sol_SubChainProtocolBase.abi";
 var binpath = basepath + "/SubChainProtocolBase_sol_SubChainProtocolBase.bin";
 var abi = fs.readFileSync(abipath, "utf8");
