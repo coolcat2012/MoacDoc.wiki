@@ -23,15 +23,18 @@ goto the vscode left panel last item extension to search "go" and install all th
 * should see the help
 
 ```
-Yuechaos-MacBook-Pro:~ yuechaoma$ vi .bashrc
+$ cd
+$ vi .bash_profile
 
 export GOROOT=/usr/local/go
 export GOPATH=/Users/yuechaoma/go
 export PATH=$PATH:/usr/local/go/bin/:$GOPATH/bin/
 
+alias ll='ls -lGaf'
+
 close the terminal and reopen termimal and try
 #echo $GOROOT
-if does not show, then need vi .bash_profile
+you should see the content
 ```
 
 make this folder
