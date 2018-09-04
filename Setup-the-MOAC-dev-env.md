@@ -55,27 +55,34 @@ do these for these folders
 ## **compile code command line **
 =====================
 
-* command line compile the SCS
-* cd /Users/yuechaoma/go/src/github.com/innowells/moac-scs
-* #./install_pkg.sh
-* #make
+command line compile the SCS
+```
+cd /Users/yuechaoma/go/src/github.com/innowells/moac-scs
+#./install_pkg.sh
+#make
+```
 
-* same thing for moac-vnode, but 
-* #./install_pkg.sh
-* #make moac
+same thing for moac-vnode, but 
+```
+#./install_pkg.sh
+#make moac
+```
 
-* vnode has error, need to install xcode first (25 minutes)
-* Install XCode and command line tools.
-* Install xCode from Apple App Store and run for first time and close out after it finishes setting up.
-* Open up Terminal and enter: xcode-select --install
+vnode has error, need to install xcode first (25 minutes)
+```
+Install XCode and command line tools.
+Install xCode from Apple App Store and run for first time and close out after it finishes setting up.
+Open up Terminal and enter: xcode-select --install
+```
+still has the error:
+vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:51:216: cannot use nil as type _Ctype_CFAllocatorRef in argument to func literal
 
-* still has the error:
-* vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:51:216: cannot use nil as type _Ctype_CFAllocatorRef in argument to func literal
-* #cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode
-* update the /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/vendor/vendor.json the rjeczalik version
-* #govendor get https://github.com/rjeczalik/notify.git
-* #make moac
-
+```
+#cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode
+update the /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/vendor/vendor.json the rjeczalik version
+#govendor get https://github.com/rjeczalik/notify.git
+#make moac
+```
 =====================
 ## **compile code in the vscode**
 =====================
