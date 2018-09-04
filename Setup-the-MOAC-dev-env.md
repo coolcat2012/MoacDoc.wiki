@@ -50,7 +50,7 @@ do these for these folders
 #git checkout scs-shanghai-l
 
 =====================
-compile code command line 
+## **compile code command line **
 =====================
 
 command line compile the SCS
@@ -75,11 +75,11 @@ update the /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/vendor/vendor
 #make moac
 
 =====================
-compile code in the vscode
+## **compile code in the vscode**
 =====================
 
 add the configuration, node.js, replace all the content with following:
-
+```
 {
     "version": "0.2.0",
     "configurations": [
@@ -101,13 +101,13 @@ add the configuration, node.js, replace all the content with following:
         }
     ]
 }
-
+```
 go terminal within the vscode,
 vi the install_pkg.sh
 copy all the go get lines and paste to run all 
 then start debug ok
 
-
+```
 {
     "version": "0.2.0",
     "configurations": [
@@ -129,3 +129,4 @@ then start debug ok
         }
     ]
 }
+```
