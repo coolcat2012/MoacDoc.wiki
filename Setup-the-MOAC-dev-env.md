@@ -1,29 +1,28 @@
 Create User/yuechaoma/go
 
-下载vscode
+### 下载vscode
 https://code.visualstudio.com/download
 
-Install the vscode from download folder, then prompt to install git
+### Install the vscode from download folder, then prompt to install git
 
-download the git from the prompt link and install from download folder
+### download the git from the prompt link and install from download folder
 #git
 shows the helping now!!
 
-//下载goland
-下载安装vs go extension
+### 下载安装vs go extension
 https://marketplace.visualstudio.com/items?itemName=lukehoban.Go
 
 goto the vscode left panel last item extension to search "go" and install all the go extensions such as go themes and go test outline etc
 
 重启Vs (go the right-up coner search vscode to open, if fail then go to download folder to click open)
 
-Install go binary
+### Install go binary
 https://golang.org/doc/install
 after install need open a new terminal, and test 
 #go
 should see the help
 
-
+```
 Yuechaos-MacBook-Pro:~ yuechaoma$ vi .bashrc
 
 export GOROOT=/usr/local/go
@@ -33,6 +32,7 @@ export PATH=$PATH:/usr/local/go/bin/:$GOPATH/bin/
 close the terminal and reopen termimal and try
 #echo $GOROOT
 if does not show, then need vi .bash_profile
+```
 
 make this folder
 /Users/yuechaoma/go/src/github.com/innowells
@@ -41,14 +41,16 @@ make this folder
 https://github.com/innowells/moac-scs/tree/scs-shanghai-l
 
 Git clone the moac code
+```
 cd /Users/yuechaoma/go/src/github.com/innowells
 git clone https://github.com/innowells/moac-scs.git
 git clone https://github.com/innowells/moac-lib.git
 git clone https://github.com/innowells/moac-vnode.git
-
+```
 do these for these folders
+```
 #git checkout scs-shanghai-l
-
+```
 =====================
 ## **compile code command line **
 =====================
