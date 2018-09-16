@@ -54,6 +54,8 @@ git clone https://github.com/innowells/moac-vnode.git
 do these for these folders
 ```
 #git checkout scs-shanghai-l
+#git checkout moac-shanghai-l
+#git checkout vnode-shanghai-l
 ```
 =====================
 ## **compile code command line **
