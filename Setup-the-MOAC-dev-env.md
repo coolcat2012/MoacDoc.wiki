@@ -127,6 +127,11 @@ add the configuration, node.js, replace all the content with following:
 * copy all the go get lines and paste to run all 
 * then start debug ok
 
+* in case of error of missing delve, do following to build the dlv debugger binary into $GOPATH/bin
+```
+go get github.com/derekparker/delve/cmd/dlv
+```
+
 ```
 {
     "version": "0.2.0",
