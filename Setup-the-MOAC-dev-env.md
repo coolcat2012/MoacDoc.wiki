@@ -84,8 +84,12 @@ still has the error:
 vendor/github.com/rjeczalik/notify/watcher_fsevents_cgo.go:51:216: cannot use nil as type _Ctype_CFAllocatorRef in argument to func literal
 
 ```
+Run this to download the govendor and the command will also generate the binary
+go get -u github.com/kardianos/govendor
+
 #cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode
 update the /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/vendor/vendor.json the rjeczalik version
+note: the 4 lines are needed to be updated, copy from go-ethereum vendor.json
 #govendor get https://github.com/rjeczalik/notify.git
 #make moac
 ```
