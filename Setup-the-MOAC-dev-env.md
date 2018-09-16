@@ -90,7 +90,8 @@ go get -u github.com/kardianos/govendor
 #cd /Users/yuechaoma/go/src/github.com/innowells/moac-vnode
 update the /Users/yuechaoma/go/src/github.com/innowells/moac-vnode/vendor/vendor.json the rjeczalik version
 note: the 4 lines are needed to be updated, copy from go-ethereum vendor.json
-#govendor get https://github.com/rjeczalik/notify.git
+#govendor init
+#govendor fetch github.com/rjeczalik/notify
 #make moac
 ```
 =====================
