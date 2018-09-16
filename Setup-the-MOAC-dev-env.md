@@ -6,6 +6,7 @@ https://code.visualstudio.com/download
 ### Install the vscode from download folder, then prompt to install git
 
 ### download the git from the prompt link and install from download folder
+or open the terminal to run git, if it does not exist it will prompt for downloading
 #git
 shows the helping now!!
 
